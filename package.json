@@ -1,0 +1,31 @@
+{
+  "name": "telescope-tracking-mock",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "自研埋点 SDK（Telescope）+ Nuxt4 前端架构 Mock，通过 SLS 开源 SDK 上报埋点到阿里云 SLS",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "tsx scripts/setup-logstore.ts",
+    "mock": "tsx mock/run.ts",
+    "mock:dry": "DRY_RUN=1 tsx mock/run.ts",
+    "verify": "tsx scripts/verify.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@alicloud/log": "^1.2.6",
+    "@alicloud/openapi-client": "^0.4.15",
+    "@alicloud/sls20201230": "^5.10.0",
+    "@alicloud/tea-util": "^1.4.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}
